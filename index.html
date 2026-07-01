@@ -639,7 +639,7 @@
 
 <script>
 let ledger = []; // {id, name, phone, transactions:[{id,date,place,type,amount,expected,note}]}
-let sheetUrl = '';
+let sheetUrl = 'https://script.google.com/macros/s/AKfycbw2PbT6LJIHJ7DCObRHK3lpCZ-nQo12WjsgZ9oa1Zv2ucujKjedA_nKGiVzSLsB5k8i7Q/exec';
 let syncTimer = null;
 
 function uid(){return 't'+Date.now()+Math.floor(Math.random()*1000);}
@@ -1094,7 +1094,7 @@ async function saveSyncUrl(){
     const res = await fetch(url);
     const data = await res.json();
     sheetUrl = url;
-    localStorage.setItem('payat_sheet_url', url);
+    // URL hardcoded — not saving to localStorage
     if(Array.isArray(data) && data.length){
       if(confirm('Sheet-ൽ നിലവിലുള്ള ' + data.length + ' entries കാണുന്നു. അത് load ചെയ്യണോ? (Cancel ചെയ്താൽ ഇപ്പോഴുള്ളത് നിലനിൽക്കും)')) {
         ledger = data;
@@ -1169,8 +1169,7 @@ async function loadFromSheetOnStart(preserveOpenState){
 
 // ================== LOGIN ==================
 function loadSheetUrlFromStorage(){
-  const stored = localStorage.getItem('payat_sheet_url');
-  if(stored) sheetUrl = stored;
+  // URL is hardcoded — localStorage override disabled
 }
 
 async function attemptLogin(){
